@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bushra | Computer Science Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Colors live in variables so dark mode only swaps these values */
+:root{
+  --bg:#ECEEF5; --panel:#E0E4F0; --ink:#171B33; --muted:#4F5575;
+  --accent:#3347D6; --accent-ink:#fff; --line:#BFC5DD; --mark:#F4E86B;
+}
+[data-theme="dark"]{
+  --bg:#12142A; --panel:#1B1F3D; --ink:#E9EBF8; --muted:#A5ABCC;
+  --accent:#8C9BFF; --accent-ink:#12142A; --line:#343A66; --mark:#F4E86B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.7 "Source Serif 4",Georgia,serif;display:grid;grid-template-columns:minmax(260px,340px) 1fr}
+h1,h2,h3,nav,button,.tabs{font-family:"Bricolage Grotesque","Segoe UI",sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--mark);color:#000;padding:.4rem .8rem;z-index:9}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.side{position:sticky;top:0;height:100vh;padding:2.5rem 2rem;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:clamp(2.6rem,5vw,3.8rem);line-height:.95;margin:0 0 1rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%);display:inline}
+.role{margin:1.2rem 0 0;color:var(--muted);font-size:1rem}
+nav{display:flex;flex-direction:column;gap:.2rem}
+nav a{color:var(--muted);text-decoration:none;padding:.35rem 0 .35rem 1rem;border-left:3px solid var(--line);font-weight:500}
+nav a:hover{color:var(--ink)}
+nav a.active{color:var(--ink);border-left-color:var(--accent);font-weight:800}
+button{font-weight:500;font-size:1rem;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:.5rem 1rem;border-radius:6px}
+button:hover{background:var(--ink);color:var(--bg)}
+#theme{align-self:flex-start}
+
+main{padding:3rem clamp(1.2rem,5vw,4.5rem);max-width:60rem}
+section{padding:1rem 0 3.5rem;scroll-margin-top:1rem}
+h2{font-size:2rem;margin:0 0 1rem;font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.15rem;margin:0}
+p{max-width:65ch}
+.hint,.when{color:var(--muted);font-size:.95rem;margin:.2rem 0 .5rem}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding-bottom:1.6rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:.5rem;width:13px;height:13px;border-radius:50%;background:var(--accent)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.tabs button{border-color:var(--line)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.skills,.projects{list-style:none;margin:0;padding:0}
+.skills li{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
+.dots i.on{background:var(--accent)}
+
+.projects li{border-top:1px solid var(--line)}
+.projects li:last-child{border-bottom:1px solid var(--line)}
+.projects .head{width:100%;text-align:left;border:0;border-radius:0;padding:1.1rem 0;display:flex;justify-content:space-between;gap:1rem;font-size:1.2rem;font-weight:800}
+.projects .head:hover{background:transparent;color:var(--accent)}
+.projects .head span{font-weight:500;color:var(--muted);font-size:.95rem}
+.projects .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.projects .body>div{overflow:hidden}
+.projects li.open .body{grid-template-rows:1fr}
+.tag{display:inline-block;background:var(--panel);padding:.1rem .6rem;border-radius:20px;font-size:.85rem;margin:0 .4rem .4rem 0}
+
+.links{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+a{color:var(--accent)}
+form{display:grid;gap:1rem;max-width:34rem;margin-top:1.5rem}
+label{display:grid;gap:.3rem;font-weight:600;font-family:"Bricolage Grotesque",sans-serif}
+input,textarea{font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+.error{color:#C0262D;margin:0;min-height:1.5rem}[data-theme="dark"] .error{color:#FF8E94}
+form button[type=submit]{justify-self:start;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+@media(max-width:820px){
+  body{display:block}
+  .side{position:static;height:auto;gap:1.5rem}
+  nav{flex-direction:row;flex-wrap:wrap;gap:.5rem}
+  nav a{border-left:0;border-bottom:3px solid var(--line);padding:.2rem .3rem}
+  nav a.active{border-bottom-color:var(--accent)}  
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.projects .body{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<aside class="side">
+  <div>
+    <!-- TODO: put your real name and one honest sentence about you -->
+    <h1> Bushra saleh </h1> 
+    <p class="role">Computer Science student at Shaqra University. I like databases, clean web pages, and understanding how things work.</p>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#about">About me</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-pressed="false">Switch to dark</button>
+</aside>
+
+<main id="main">
+  <section id="about">
+    <h2>About me</h2>
+    <!-- TODO: rewrite in your own words (3-4 sentences) -->
+    <p>I am a Level 5 Computer Science student. This term I designed a pet adoption database in MySQL with my team, and I built this page by hand with HTML, CSS and JavaScript.</p>
+    <p>I am looking for a training or internship opportunity where I can work with data or web development and keep learning.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li>
+        <h3>B.Sc. in Computer Science, Shaqra University</h3>
+        <p class="when">2024 to 2028</p>
+        <p>Relevant courses: Database Management Systems, Web Applications Development, machine lerinig.</p>
+      </li>
+      <li>
+        <h3>16 high school </h3>
+        <p class="when">[years]</p>
+        <p>[Track, GPA or percentage if you want to show it]</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="hint">Choose a group. The dots show how comfortable I am, from 1 to 5.</p>
+    <div class="tabs" role="tablist" id="skill-tabs"></div>
+    <ul id="skill-list" class="skills"></ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul id="project-list" class="projects"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me directly, or use the form. It opens your mail app with the message filled in.</p>
+    <p class="links">
+      <!-- TODO: replace with your real links -->
+      <a id="mail-link" href="mailto:you@example.com">you@example.com</a>
+      <button id="copy" type="button">Copy email</button>
+      <a href="https://github.com/bushrasa2001" target="_blank" rel="noopener">GitHub</a>
+    </p>
+    <form id="form" novalidate>
+      <label>Your name <input id="f-name" required></label>
+      <label>Your email <input id="f-email" type="email" required></label>
+      <label>Message <textarea id="f-msg" rows="4" required></textarea></label>
+      <p id="f-error" class="error" role="alert"></p>
+      <button type="submit">Send message</button>
+    </form>
+  </section>
+</main>
+<script>
+/* ===== 1. YOUR DATA: edit only this part to change the content ===== */
+const EMAIL = "b2001sal@gmail.com"; // TODO: your real email
+
+const skills = {                  // TODO: keep only what is true for you (level 1 to 5)
+  "Web":       [["HTML", 4], ["CSS", 4], ["JavaScript", 3]],
+  "Databases": [["MySQL", 4], ["SQL queries and joins", 4], ["Triggers and transactions", 3]],
+  "People":    [["Teamwork", 4], ["Communication", 4], ["Time management", 3]]
+};
+
+const projects = [                // TODO: add or remove projects
+  { title: "PawPath: pet adoption database", year: "2026",
+    tags: ["MySQL", "EERD", "Team of 5"],
+    text: "A shared MySQL database for animal shelters, adopters, adoption requests and medical records. My part was the Shelters and Employees tables: primary and foreign keys, a restricted delete so a shelter with staff cannot be removed by mistake, sample data and tests." },
+  { title: "This CV website", year: "2026",
+    tags: ["HTML", "CSS", "JavaScript"],
+    text: "Built from scratch without a template. The skills and projects are rendered from data in script.js, the dark mode is a CSS variable swap, and the contact form is validated before it opens the mail app." }
+];
+
+/* ===== 2. Helpers ===== */
+const $ = (s) => document.querySelector(s);
+
+/* ===== 3. Skills tabs: clicking a tab redraws the list ===== */
+const tabs = $("#skill-tabs"), list = $("#skill-list");
+function showSkills(group) {
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === group));
+  list.innerHTML = skills[group].map(([name, lvl]) =>
+    `<li><span>${name}</span><span class="dots" role="img" aria-label="${lvl} out of 5">` +
+    [1,2,3,4,5].map(n => `<i class="${n <= lvl ? "on" : ""}"></i>`).join("") + `</span></li>`).join("");
+}
+Object.keys(skills).forEach(g => {
+  const b = document.createElement("button");
+  b.type = "button"; b.role = "tab"; b.textContent = g;
+  b.onclick = () => showSkills(g);
+  tabs.append(b);
+});
+showSkills(Object.keys(skills)[0]);
+
+/* ===== 4. Projects: click a row to open or close it ===== */
+$("#project-list").innerHTML = projects.map((p, i) => `
+  <li><button class="head" type="button" aria-expanded="false" aria-controls="p${i}">${p.title}<span>${p.year}</span></button>
+  <div class="body" id="p${i}"><div><p>${p.text}</p><p>${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</p></div></div></li>`).join("");
+document.querySelectorAll(".projects .head").forEach(btn => btn.onclick = () => {
+  const li = btn.parentElement, open = li.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+});
+
+/* ===== 5. Dark mode (remembered if the browser allows it) ===== */
+const themeBtn = $("#theme");
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "Switch to light" : "Switch to dark";
+  themeBtn.setAttribute("aria-pressed", t === "dark");
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+let saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ===== 6. Highlight the menu link of the section you are reading ===== */
+const links = document.querySelectorAll("nav a");
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
+}), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+
+/* ===== 7. Contact: copy email + validated form ===== */
+$("#mail-link").textContent = EMAIL; $("#mail-link").href = "mailto:" + EMAIL;
+$("#copy").onclick = async (e) => {
+  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "Copied"; }
+  catch (err) { e.target.textContent = "Press Ctrl+C on the email"; }
+  setTimeout(() => e.target.textContent = "Copy email", 2000);
+};
+$("#form").onsubmit = (e) => {
+  e.preventDefault();
+  const n = $("#f-name").value.trim(), m = $("#f-email").value.trim(), t = $("#f-msg").value.trim(), err = $("#f-error");
+  if (!n || !t) return err.textContent = "Please fill in your name and a message.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) return err.textContent = "Enter an email like name@example.com.";
+  err.textContent = "";
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Message from " + n)}&body=${encodeURIComponent(t + "\n\nReply to: " + m)}`;
+};
+</script>
+</body>
+</html>
